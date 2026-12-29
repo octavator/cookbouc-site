@@ -1,0 +1,35 @@
+@font-face { font-family: Gabarito; font-weight: 700; font-display: swap; src: url(gabarito-700.ttf); }
+@font-face { font-family: Figtree; font-weight: 400; font-display: swap; src: url(figtree-400.ttf); }
+@font-face { font-family: Figtree; font-weight: 700; font-display: swap; src: url(figtree-700.ttf); }
+/* Melon-porto, as in src/theme/tokens.ts */
+:root { color-scheme: light dark; --field: #FF9A5C; --on-field: #3A0716; --bg: #FFFFFF; --soft: #FDF1E8; --ink: #3A0B18; --dim: #75505A; --line: #F3DFD2; --red: #A8203F; --btn: #7B1831; --on-btn: #FFF6E6; }
+@media (prefers-color-scheme: dark) {
+  :root { --field: #5A1023; --on-field: #FFD9B8; --bg: #1F070E; --soft: #35121D; --ink: #FCEFE0; --dim: #D0AEB2; --line: #4F2230; --red: #FF9C69; --btn: #FF9A5C; --on-btn: #3A0716; }
+}
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+body { font: 400 1.0625rem/1.45 Figtree, system-ui, sans-serif; color: var(--ink); background: var(--bg); overflow-wrap: break-word; }
+.wrap { max-width: 40rem; margin: 0 auto; padding: 0 1.25rem; }
+header { background: var(--field); color: var(--on-field); }
+header .wrap { display: flex; align-items: center; gap: .75rem; padding-block: .75rem; }
+header img { width: 3.25rem; height: 3.25rem; }
+.brand { font: 700 1.5rem/1 Gabarito, system-ui, sans-serif; }
+h1, h2 { font-family: Gabarito, system-ui, sans-serif; font-weight: 700; line-height: 1.12; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 8vw, 2.75rem); }
+h2 { font-size: 1.375rem; margin: 2.25rem 0 .5rem; }
+main.wrap { padding-block: 2rem 3rem; }
+.meta, .quiet { color: var(--dim); }
+.meta { margin-top: .5rem; font-weight: 700; }
+ul, ol { list-style: none; padding: 0; }
+ul li { padding: .65rem 0; border-bottom: 1px solid var(--line); }
+ul b { font-weight: 700; }
+ol { counter-reset: step; }
+ol li { counter-increment: step; display: grid; grid-template-columns: 2rem 1fr; gap: .75rem; padding: .55rem 0; }
+ol li::before { content: counter(step); width: 2rem; height: 2rem; border-radius: 50%; background: var(--soft); color: var(--red); font: 700 1.05rem/2rem Gabarito, system-ui, sans-serif; text-align: center; }
+.card { margin-top: 2.5rem; padding: 1.25rem; border-radius: 1.25rem; background: var(--soft); }
+.card p + a { margin-top: 1rem; }
+.button { display: block; padding: .9rem 1.25rem; border-radius: .875rem; background: var(--btn); color: var(--on-btn); font-weight: 700; text-align: center; text-decoration: none; }
+.button:active { opacity: .75; }
+.button:focus-visible { outline: 3px solid var(--red); outline-offset: 3px; }
+.lead { margin-top: 1rem; font-size: 1.1875rem; }
+@media print { header, .card { display: none; } }
